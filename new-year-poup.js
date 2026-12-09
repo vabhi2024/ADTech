@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const exploreBtn = document.getElementById("nyExploreBtn");
   const canvas = document.getElementById("fireworksCanvas");
 
-  // अगर किसी पेज पर पॉपअप HTML नहीं है, तो एरर से बचने के लिए बाहर निकलें
   if (!popup || !exploreBtn || !canvas) return;
 
   const ctx = canvas.getContext("2d");
@@ -96,13 +95,10 @@ document.addEventListener("DOMContentLoaded", () => {
     cancelAnimationFrame(animationId);
   }
 
-  // 2 सेकंड बाद पॉपअप खुलेगा
-  setTimeout(openPopup, 2000);
+  setTimeout(openPopup, 5000);
 
-  // Skip बटन से बंद होगा
   exploreBtn.addEventListener("click", closePopup);
 
-  // Esc की से बंद होगा
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && isPopupOpen) {
       closePopup();
